@@ -6,7 +6,7 @@
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% -8%,rgba(56,112,190,.25),transparent 36%),radial-gradient(ellipse at 100% 12%,rgba(89,66,180,.15),transparent 32%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .wrap{max-width:1120px;margin:auto;padding:28px 22px 54px}
 .top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:15px 18px;border:1px solid rgba(139,184,255,.16);border-radius:18px;background:rgba(17,29,49,.78);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
-.brand,.actions,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.brand strong{letter-spacing:.09em;font-size:13px}
+.brand,.actions,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.brand strong{letter-spacing:.09em;font-size:13px}.menu-wrap{position:relative;margin-left:auto}.menu-toggle{width:42px;height:42px;padding:0;font-size:25px;line-height:1;background:#1a2c47}.quick-menu{position:absolute;right:0;top:50px;z-index:20;min-width:205px;padding:8px;border:1px solid var(--line);border-radius:13px;background:#111d31;box-shadow:var(--shadow)}.quick-menu button{display:block;width:100%;text-align:left;margin:3px 0}.preview-note{margin:0 0 16px;padding:12px 14px;border:1px solid rgba(235,190,93,.35);border-radius:11px;background:rgba(89,66,24,.22);color:#f2d99d;font-size:13px}
 .logo{width:48px;height:48px;display:grid;place-items:center;background:linear-gradient(145deg,#3678c9,#594bb4);border:1px solid rgba(255,255,255,.16);border-radius:15px;font-size:23px;box-shadow:0 8px 24px rgba(51,112,200,.28)}
 h1{font-size:clamp(29px,5vw,43px);line-height:1.12;letter-spacing:-.035em;margin:34px 0 8px}h2{font-size:22px;letter-spacing:-.02em;margin:0 0 12px}h3{font-size:16px;letter-spacing:.005em;margin:25px 0 12px}p{margin-top:6px}.muted,small{color:var(--muted)}
 .card{background:linear-gradient(145deg,rgba(22,38,64,.96),rgba(14,25,43,.98));border:1px solid var(--line);border-radius:19px;padding:22px;margin:16px 0;box-shadow:var(--shadow)}#auth{max-width:780px;margin-top:26px}
@@ -22,7 +22,7 @@ button{min-height:42px;border:1px solid #344c6d;background:#1a2c47;color:var(--t
 @media(max-width:650px){.wrap{padding:14px 12px 34px}.top{padding:12px;border-radius:15px}.logo{width:42px;height:42px}.card{padding:16px;border-radius:15px}h1{margin-top:27px}.tabs{gap:7px}.tabs button{flex:1;min-width:0;padding:10px 8px}#logout{margin-left:0}.actions button{flex:1}th,td{padding:11px 10px}#studentPanel>.grid{grid-template-columns:1fr 1fr}#studentPanel>.grid>.card:last-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style></head><body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">🎓</div><div><strong>STUDENT EXAM PORTAL</strong><br><small>ENGLISH BATCH</small></div></div></header>
+<header class="top"><div class="brand"><div class="logo">🎓</div><div><strong>STUDENT EXAM PORTAL</strong><br><small>ENGLISH BATCH</small></div></div><div class="menu-wrap"><button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">⋮</button><div id="quickMenu" class="quick-menu hidden"><button id="switchStudentView">Student View (Preview)</button><button id="switchAdminView">Admin Dashboard</button><button id="menuLogout">Log Out</button></div></div></header>
 <h1 id="dashboardTitle">Exam Results & Leaderboard</h1><p class="muted" id="dashboardSubtitle">View your personal results and the class leaderboard.</p><div id="status" class="status">Connecting…</div>
 <section id="auth" class="card"><h2 id="authHeading">Login</h2><div class="grid"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="email"></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div><div id="nameWrap" class="field hidden"><label>Full Name</label><input id="fullName" autocomplete="name"></div><div class="actions"><button class="primary" id="login">Login</button><button id="signup">Create Student Account</button></div><p class="muted">New accounts may require email confirmation.</p></section>
 <section id="app" class="hidden"><div class="tabs"><strong id="dashboardRole">Student Dashboard</strong><span class="muted" id="dashboardHint">Your personal exam space</span><button id="logout">Log Out</button></div>
@@ -154,6 +154,27 @@ $("publish").onclick=async()=>{const id=Number($("adminExam").value);if(!id)retu
 $("deleteResults").onclick=async()=>{if(role!=="admin"){msg("Admin access required.","bad");return;}const id=Number($("adminExam").value);if(!id){msg("Select an exam first.","bad");return;}const title=$("adminExam").selectedOptions[0]?.textContent||"this exam";if(!confirm("Delete ALL marks for "+title+"? This cannot be undone. The exam itself will remain."))return;const {error}=await db.from("marks").delete().eq("exam_id",id);if(error){msg("Could not delete results: "+error.message,"bad");return;}msg("All marks for the selected exam have been deleted.","good");await renderRows();await showResult();await loadStudentDashboard();};
 $("deleteExam").onclick=async()=>{if(role!=="admin"){msg("Admin access required.","bad");return;}const id=Number($("adminExam").value);if(!id){msg("Select an exam first.","bad");return;}const title=$("adminExam").selectedOptions[0]?.textContent||"this exam";if(!confirm("PERMANENTLY delete "+title+" and ALL its marks? This cannot be undone."))return;const {error:marksError}=await db.from("marks").delete().eq("exam_id",id);if(marksError){msg("Could not delete exam marks: "+marksError.message,"bad");return;}const {error}=await db.from("exams").delete().eq("id",id);if(error){msg("Marks were deleted, but the exam could not be deleted: "+error.message,"bad");return;}msg("Exam and its marks have been deleted.","good");await loadExams();};
 $("logout").onclick=async()=>{await db.auth.signOut();location.reload();};
+function setDashboardView(view){
+  const isStudentView=view==="student";
+  $("studentPanel").classList.toggle("active",isStudentView);
+  $("adminPanel").classList.toggle("active",!isStudentView);
+  $("dashboardRole").textContent=isStudentView?"Student View (Preview)":"Admin Dashboard";
+  $("dashboardHint").textContent=isStudentView?"Previewing the student interface; your admin login is unchanged.":"Manage your class and exams";
+  $("dashboardTitle").textContent=isStudentView?"Exam Results & Leaderboard":"Portal Management";
+  $("dashboardSubtitle").textContent=isStudentView?"Preview of the student dashboard layout.":"Manage students, exams, results, and portal access.";
+  let note=$("studentPreviewNote");
+  if(isStudentView){
+    if(!note){note=document.createElement("div");note.id="studentPreviewNote";note.className="preview-note";note.textContent="Student View Preview — you are still signed in as an admin. This changes the interface only; it does not switch accounts or grant/revoke permissions.";$("studentPanel").prepend(note);}
+    note.classList.remove("hidden");
+  }else if(note){note.classList.add("hidden");}
+  $("quickMenu").classList.add("hidden");
+  $("menuToggle").setAttribute("aria-expanded","false");
+}
+$("menuToggle").onclick=()=>{const menu=$("quickMenu");const opening=menu.classList.contains("hidden");menu.classList.toggle("hidden",!opening);$("menuToggle").setAttribute("aria-expanded",String(opening));};
+$("switchStudentView").onclick=()=>{if(role!=="admin"){msg("This preview switch is available to admins only.","bad");return;}setDashboardView("student");};
+$("switchAdminView").onclick=()=>{if(role!=="admin"){msg("Admin access required.","bad");return;}setDashboardView("admin");};
+$("menuLogout").onclick=()=>$("logout").click();
+document.addEventListener("click",e=>{if(!e.target.closest(".menu-wrap")){$("quickMenu").classList.add("hidden");$("menuToggle").setAttribute("aria-expanded","false");}});
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>$(b.dataset.jump).scrollIntoView({behavior:"smooth",block:"start"}));
 msg("Connection ready. Log in with your email and password.");
 (async()=>{try{const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(session)await enter(session.user);}catch(e){msg("Could not verify session: "+(e.message||"Refresh the page."),"bad");}})();
