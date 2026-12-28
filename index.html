@@ -21,6 +21,54 @@ button{min-height:42px;border:1px solid #344c6d;background:#1a2c47;color:var(--t
 .graph-svg{width:100%;height:auto;display:block;min-height:180px}.graph-label{fill:#a9b9d0;font-size:11px}hr{opacity:.65}footer{text-align:center;color:#778ba8;font-size:11px;letter-spacing:.1em;margin-top:36px}
 @media(max-width:650px){.wrap{padding:14px 12px 34px}.top{padding:12px;border-radius:15px}.logo{width:42px;height:42px}.card{padding:16px;border-radius:15px}h1{margin-top:27px}.tabs{gap:7px}.tabs button{flex:1;min-width:0;padding:10px 8px}#logout{margin-left:0}.actions button{flex:1}th,td{padding:11px 10px}#studentPanel>.grid{grid-template-columns:1fr 1fr}#studentPanel>.grid>.card:last-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Interface refresh */
+body{background:radial-gradient(ellipse at 8% 0%,rgba(53,111,194,.22),transparent 34%),radial-gradient(ellipse at 95% 18%,rgba(91,75,177,.13),transparent 30%),#080e1b}
+.wrap{max-width:1180px;padding-top:22px}
+.top{position:sticky;top:10px;z-index:30;border-color:rgba(139,184,255,.23);background:rgba(12,23,40,.9)}
+h1{font-size:clamp(30px,4.8vw,46px);margin:30px 0 7px}
+#dashboardSubtitle{max-width:720px;margin:0 0 15px;font-size:14px}
+#status{max-width:100%;padding:10px 14px;font-size:13px;min-height:42px}
+#app>.tabs{display:flex;align-items:center;gap:12px;padding:13px 16px;margin:18px 0;border-radius:15px;background:linear-gradient(110deg,rgba(26,49,81,.96),rgba(17,29,49,.96));border-color:#345174}
+#dashboardRole{font-size:16px;letter-spacing:.01em}
+#dashboardHint{margin-right:auto}
+#studentPanel,#adminPanel{padding:clamp(17px,2.5vw,27px);border-color:#2b4161}
+#studentPanel>section:first-child{padding:22px;background:linear-gradient(115deg,rgba(36,76,125,.5),rgba(17,31,52,.8));border-color:#385b85}
+#studentPanel>section:first-child h2{font-size:20px}
+#studentPanel>.grid{gap:15px}
+#studentPanel>.grid>.card{padding:19px 20px;border-radius:16px;min-height:112px}
+#studentPanel h3,#adminPanel h3{display:flex;align-items:center;gap:10px;margin:28px 0 12px;font-size:15px;letter-spacing:.025em}
+#studentPanel h3:before,#adminPanel h3:before{content:"";display:inline-block;width:4px;height:17px;border-radius:5px;background:linear-gradient(#8bb8ff,#4d8de8)}
+#performanceGraph{border-radius:15px}
+.table-wrap{border-color:#304765;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+th{padding-top:14px;padding-bottom:14px;background:#192b45}
+td{padding-top:13px;padding-bottom:13px}
+.admin-nav{position:sticky;top:82px;z-index:10;backdrop-filter:blur(12px);background:rgba(9,19,34,.94);border-color:#344d6e;padding:9px}
+.admin-nav button{min-height:44px}
+#adminPanel>.notice{margin:12px 0 18px}
+#adminPanel>hr{margin:27px 0!important;border:0;border-top:1px solid #2c4260;opacity:1}
+#adminPanel .field{margin:8px 0 14px}
+#adminPanel .actions{margin-top:16px}
+#markRows{margin:12px 0}
+#auth{margin-top:25px;padding:clamp(20px,4vw,32px);background:linear-gradient(145deg,rgba(23,42,69,.98),rgba(12,23,40,.98));border-color:#345174}
+#auth h2{font-size:25px;margin-bottom:18px}
+#auth .actions{margin-top:15px}
+button:focus-visible{outline:3px solid rgba(139,184,255,.65);outline-offset:2px}
+.quick-menu{border-color:#3a5578;background:rgba(15,28,47,.98);backdrop-filter:blur(14px)}
+.quick-menu button{min-height:42px}
+footer{padding:18px 0 4px;border-top:1px solid rgba(48,70,99,.45)}
+#studentPanel,#adminPanel{scroll-margin-top:100px}
+@media(max-width:650px){
+ .wrap{padding-top:12px}
+ .top{top:6px}
+ #app>.tabs{gap:8px}
+ #dashboardHint{flex-basis:100%;order:3}
+ #app #logout{margin-left:auto}
+ .admin-nav{top:66px}
+ .admin-nav button{min-width:calc(50% - 8px);font-size:12px}
+ #studentPanel>section:first-child{padding:16px}
+ #studentPanel>.grid>.card{padding:15px;min-height:100px}
+}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">🎓</div><div><strong>STUDENT EXAM PORTAL</strong><br><small>ENGLISH BATCH</small></div></div><div class="menu-wrap"><button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">⋮</button><div id="quickMenu" class="quick-menu hidden"><button id="switchStudentView">Student View (Preview)</button><button id="switchAdminView">Admin Dashboard</button><button id="menuLogout">Log Out</button></div></div></header>
 <h1 id="dashboardTitle">Exam Results & Leaderboard</h1><p class="muted" id="dashboardSubtitle">View your personal results and the class leaderboard.</p><div id="status" class="status">Connecting…</div>
