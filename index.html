@@ -70,6 +70,58 @@ footer{padding:18px 0 4px;border-top:1px solid rgba(48,70,99,.45)}
  #studentPanel>section:first-child{padding:16px}
  #studentPanel>.grid>.card{padding:15px;min-height:100px}
 }
+
+/* Mobile usability pass */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,canvas{max-width:100%}
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+.table-wrap table{width:100%;min-width:520px}
+button,input,select{touch-action:manipulation}
+@media(max-width:650px){
+  body{font-size:14px}
+  .wrap{width:100%;padding-left:12px;padding-right:12px}
+  .top{gap:10px;align-items:center}
+  .brand{min-width:0;flex:1}
+  .brand>div:last-child{min-width:0}
+  .brand strong{font-size:11px;letter-spacing:.06em}
+  .brand .muted{font-size:11px}
+  .menu-wrap{margin-left:0}
+  .quick-menu{right:0;max-width:calc(100vw - 28px)}
+  #app>.tabs{align-items:flex-start;flex-wrap:wrap}
+  #dashboardRole{font-size:15px}
+  .admin-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .admin-nav button{width:100%;min-width:0;min-height:46px;padding:9px 7px;white-space:normal}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #adminPanel .grid{grid-template-columns:1fr}
+  #studentPanel>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #studentPanel>.grid>.card:last-child{grid-column:1/-1}
+  .card{min-width:0}
+  .field{min-width:0}
+  input,select{min-width:0;font-size:16px}
+  .actions{width:100%;gap:8px}
+  .actions button{min-width:0}
+  #auth .actions button{width:100%}
+  #markRows{max-width:100%;overflow-x:auto}
+  #performanceGraph{overflow:hidden}
+  .graph-svg{min-width:0}
+  .status,.notice{overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  .wrap{padding-left:9px;padding-right:9px}
+  .top{padding:10px}
+  .logo{width:38px;height:38px;font-size:19px}
+  h1{font-size:29px}
+  h2{font-size:19px}
+  #studentPanel,#adminPanel{padding:13px}
+  #studentPanel>.grid{gap:9px}
+  #studentPanel>.grid>.card{padding:12px;min-height:94px}
+  #studentPanel>.grid>.card h2{font-size:24px}
+  .admin-nav{grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}
+  .admin-nav button{font-size:11px;padding:8px 5px}
+  th,td{padding:10px 9px}
+  .metric{padding:11px}
+}
+
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">🎓</div><div><strong>STUDENT EXAM PORTAL</strong><br><small>ENGLISH BATCH</small></div></div><div class="menu-wrap"><button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">⋮</button><div id="quickMenu" class="quick-menu hidden"><button id="switchStudentView">Student View (Preview)</button><button id="switchAdminView">Admin Dashboard</button><button id="menuLogout">Log Out</button></div></div></header>
 <h1 id="dashboardTitle">Exam Results & Leaderboard</h1><p class="muted" id="dashboardSubtitle">View your personal results and the class leaderboard.</p><div id="status" class="status">Connecting…</div>
