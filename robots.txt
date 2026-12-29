@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://redwanahamed204-tech.github.io/student-exam-portal/sitemap.xml
