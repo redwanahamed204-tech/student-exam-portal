@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">SEP — Student Exam Portal</title><desc id="desc">Blue and gold academic emblem with graduation cap, open book and SEP letters.</desc>
+<defs><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1678df"/><stop offset="1" stop-color="#071b49"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#e99a12"/></linearGradient></defs>
+<circle cx="256" cy="256" r="239" fill="#071b49" stroke="#2e8cf0" stroke-width="12"/><circle cx="256" cy="256" r="218" fill="none" stroke="#dca72d" stroke-width="3"/>
+<path d="M112 174 256 112l144 62-144 62z" fill="url(#blue)" stroke="#83bdff" stroke-width="7" stroke-linejoin="round"/><path d="M382 168v69" stroke="#f6c542" stroke-width="8" stroke-linecap="round"/><path d="M382 235c-19 20-17 39 0 48 17-9 19-28 0-48z" fill="url(#gold)"/>
+<path d="M126 245q65-40 130 4 65-44 130-4v70q-65-37-130 5-65-42-130-5z" fill="#eaf4ff" stroke="#4a9cf2" stroke-width="8"/><path d="M256 249v71" stroke="#1e5ca8" stroke-width="6"/>
+<text x="256" y="402" text-anchor="middle" font-family="Arial,sans-serif" font-size="126" font-weight="900" letter-spacing="-8" fill="white" stroke="#174d9a" stroke-width="4" paint-order="stroke">SEP</text>
+<path d="M115 420q141 39 282 0" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/><path d="m256 437 12 24 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4z" fill="url(#gold)" transform="translate(0 -22) scale(.72) translate(100 125)"/>
+</svg>
