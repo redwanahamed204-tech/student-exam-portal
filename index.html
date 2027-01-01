@@ -261,7 +261,7 @@ async function enter(u){
     await loadExams();
     if(isAdmin){
       await Promise.all([loadNotifications(),loadStudents()]);
-      await Promise.all([loadStudentAccounts(),loadAdminGraphColours(),loadAdminAnalytics(),loadActivityLog()]);
+      await loadAdminGraphColours();
     }else{
       await Promise.all([loadNotifications(),loadStudentDashboard()]);
     }
