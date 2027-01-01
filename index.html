@@ -194,6 +194,12 @@ body::after{
   100%{background-position:100% 100%,0% 50%;transform:rotate(-3deg) scale(1)}
 }
 
+
+/* Deep Ocean visibility and layering fix */
+body{background:#031321!important;isolation:isolate}
+body::before,body::after{z-index:0!important}
+.wrap{position:relative;z-index:1}
+
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><img class="logo" src="sep-logo.svg" alt="SEP — Student Exam Portal logo"><div><strong>STUDENT EXAM PORTAL</strong><br><small>ENGLISH BATCH</small></div></div><div class="menu-wrap"><button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">⋮</button><div id="quickMenu" class="quick-menu hidden"><button id="switchStudentView">Student View (Preview)</button><button id="switchAdminView">Admin Dashboard</button><button id="menuLogout">Log Out</button></div></div></header>
 <h1 id="dashboardTitle">Exam Results & Leaderboard</h1><p class="muted" id="dashboardSubtitle">View your personal results and the class leaderboard.</p><div id="status" class="status">Connecting…</div>
