@@ -145,7 +145,7 @@ button,input,select{touch-action:manipulation}
 .personal-empty strong{color:#edf4ff;font-size:15px}
 @media(max-width:560px){#performanceGraph.personal-graph-card{padding:15px}.personal-graph-head{gap:8px}.personal-trend{font-size:10px;padding:7px 9px}.personal-graph-stats{padding:12px 5px;gap:3px}.personal-graph-stats div{padding:0 7px}.personal-graph-stats span{font-size:10px}.personal-graph-foot{font-size:10px}}
 
-/* Live Deep Ocean Background */
+/* Optimized Live Deep Ocean Background */
 body{
   position:relative;
   isolation:isolate;
@@ -154,47 +154,44 @@ body{
 body::before{
   content:"";
   position:fixed;
-  inset:-22%;
-  z-index:-1;
+  inset:-8%;
+  z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(ellipse at 18% 24%,rgba(0,190,220,.22),transparent 34%),
-    radial-gradient(ellipse at 78% 18%,rgba(18,104,190,.24),transparent 36%),
-    radial-gradient(ellipse at 62% 78%,rgba(0,95,145,.25),transparent 38%),
-    radial-gradient(ellipse at 12% 82%,rgba(0,210,190,.12),transparent 32%),
+    radial-gradient(ellipse at 18% 24%,rgba(0,190,220,.20),transparent 34%),
+    radial-gradient(ellipse at 78% 18%,rgba(18,104,190,.22),transparent 36%),
+    radial-gradient(ellipse at 62% 78%,rgba(0,95,145,.22),transparent 38%),
+    radial-gradient(ellipse at 12% 82%,rgba(0,210,190,.10),transparent 32%),
     linear-gradient(135deg,#031321 0%,#06243a 48%,#041629 100%);
-  background-size:140% 140%,150% 150%,145% 145%,130% 130%,100% 100%;
-  animation:oceanDrift 26s ease-in-out infinite alternate;
-  will-change:background-position;
+  transform:translate3d(0,0,0) scale(1);
+  animation:oceanFloat 30s ease-in-out infinite alternate;
+  will-change:transform;
 }
 body::after{
   content:"";
   position:fixed;
-  inset:-15%;
-  z-index:-1;
+  inset:0;
+  z-index:0;
   pointer-events:none;
-  opacity:.32;
+  opacity:.2;
   background:
-    repeating-radial-gradient(ellipse at 52% 48%,transparent 0 34px,rgba(102,220,255,.055) 36px 38px,transparent 41px 72px),
-    linear-gradient(112deg,transparent 25%,rgba(76,210,255,.07) 42%,transparent 57%);
-  background-size:100% 100%,220% 220%;
-  mix-blend-mode:screen;
-  animation:waterCaustics 34s linear infinite;
-  will-change:background-position,transform;
+    repeating-radial-gradient(ellipse at 52% 48%,transparent 0 48px,rgba(102,220,255,.045) 50px 52px,transparent 55px 100px);
+  transform:translate3d(0,0,0);
+  animation:oceanCurrent 38s ease-in-out infinite alternate;
+  will-change:transform;
 }
 .wrap{position:relative;z-index:1}
-@keyframes oceanDrift{
-  0%{background-position:0% 0%,100% 0%,50% 100%,0% 100%,center}
-  50%{background-position:45% 35%,55% 45%,80% 35%,35% 55%,center}
-  100%{background-position:100% 75%,0% 100%,10% 0%,100% 0%,center}
+@keyframes oceanFloat{
+  from{transform:translate3d(-1.2%,-.7%,0) scale(1)}
+  to{transform:translate3d(1.2%,.7%,0) scale(1.035)}
 }
-@keyframes waterCaustics{
-  0%{background-position:0% 0%,0% 50%;transform:rotate(-3deg) scale(1)}
-  50%{background-position:35% 55%,100% 50%;transform:rotate(2deg) scale(1.04)}
-  100%{background-position:100% 100%,0% 50%;transform:rotate(-3deg) scale(1)}
+@keyframes oceanCurrent{
+  from{transform:translate3d(-1%,0,0) rotate(-1deg)}
+  to{transform:translate3d(1%,0,0) rotate(1deg)}
 }
-
-
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after{animation:none!important;will-change:auto}
+}
 /* Deep Ocean visibility and layering fix */
 body{background:#031321!important;isolation:isolate}
 body::before,body::after{z-index:0!important}
