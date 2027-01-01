@@ -238,7 +238,37 @@ const db=window.supabase.createClient(SUPABASE_URL,KEY);let user=null,role="stud
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("signup").onclick=async()=>{if($("nameWrap").classList.contains("hidden")){$("nameWrap").classList.remove("hidden");$("authHeading").textContent="Create Student Account";$("login").classList.add("hidden");$("signup").textContent="Create Account";return;}const email=$("email").value.trim(),password=$("password").value,name=$("fullName").value.trim();if(!email||!password||!name){msg("Enter your email, password, and full name.","bad");return;}const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});if(error){msg(error.message,"bad");return;}msg(data.session?"Create Account completed।":"Account created. Confirm your email, then log in.","good");if(data.session)await enter(data.user);};
 $("login").onclick=async()=>{msg("Logging in…");try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){msg(error.message,"bad");return;}await enter(data.user);}catch(e){msg("Login failed: "+(e.message||"A connection error occurred."),"bad");}};
-async function enter(u){user=u;msg("Restoring your dashboard…");const {data:p,error}=await db.from("profiles").select("full_name,role").eq("id",u.id).single();if(error||!p){user=null;$("app").classList.add("hidden");$("auth").classList.remove("hidden");msg("Could not load your profile: "+(error?.message||"Profile not found")+". Please log in again.","bad");return;}role=p.role;currentProfileName=p.full_name||"";if(role==="student"&&$("profileFullName"))$("profileFullName").value=currentProfileName;const isAdmin=role==="admin";$("studentPanel").classList.toggle("active",!isAdmin);$("adminPanel").classList.toggle("active",isAdmin);$("dashboardRole").textContent=isAdmin?"Admin Dashboard":"Student Dashboard";$("dashboardHint").textContent=isAdmin?"Manage your class and exams":"Your personal exam space";$("dashboardTitle").textContent=isAdmin?"Portal Management":"Exam Results & Leaderboard";$("dashboardSubtitle").textContent=isAdmin?"Manage students, exams, results, and portal access.":"View your personal results, upcoming exams, and class performance.";$("auth").classList.add("hidden");$("app").classList.remove("hidden");msg("Welcome, "+p.full_name+". Connection successful.","good");try{await loadExams();await loadNotifications();if(isAdmin){await loadStudents();await loadStudentAccounts();await loadAdminGraphColours();await loadAdminAnalytics();await loadActivityLog();}else await loadStudentDashboard();}catch(e){console.error("Dashboard loading failed:",e);msg("Your dashboard opened, but some data could not be loaded: "+(e.message||"Please refresh the page."),"bad");}}
+async function enter(u){
+  user=u;
+  msg("Restoring your dashboard…");
+  const {data:p,error}=await db.from("profiles").select("full_name,role").eq("id",u.id).single();
+  if(error||!p){user=null;$("#app").classList.add("hidden");$("#auth").classList.remove("hidden");msg("Could not load your profile: "+(error?.message||"Profile not found")+". Please log in again.","bad");return;}
+  role=p.role;
+  currentProfileName=p.full_name||"";
+  if(role==="student"&&$("#profileFullName"))$("#profileFullName").value=currentProfileName;
+  const isAdmin=role==="admin";
+  $("#studentPanel").classList.toggle("active",!isAdmin);
+  $("#adminPanel").classList.toggle("active",isAdmin);
+  $("#dashboardRole").textContent=isAdmin?"Admin Dashboard":"Student Dashboard";
+  $("#dashboardHint").textContent=isAdmin?"Manage your class and exams":"Your personal exam space";
+  $("#dashboardTitle").textContent=isAdmin?"Portal Management":"Exam Results & Leaderboard";
+  $("#dashboardSubtitle").textContent=isAdmin?"Manage students, exams, results, and portal access.":"View your personal results, upcoming exams, and class performance.";
+  $("#auth").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  msg("Welcome, "+p.full_name+". Connection successful.","good");
+  try{
+    await loadExams();
+    if(isAdmin){
+      await Promise.all([loadNotifications(),loadStudents()]);
+      await Promise.all([loadStudentAccounts(),loadAdminGraphColours(),loadAdminAnalytics(),loadActivityLog()]);
+    }else{
+      await Promise.all([loadNotifications(),loadStudentDashboard()]);
+    }
+  }catch(e){
+    console.error("Dashboard loading failed:",e);
+    msg("Your dashboard opened, but some data could not be loaded: "+(e.message||"Please refresh the page."),"bad");
+  }
+}
 async function loadExams(){let q=db.from("exams").select("id,title,exam_date,is_published").order("id",{ascending:false});if(role!=="admin")q=q.eq("is_published",true);const {data,error}=await q;if(error){msg(error.message,"bad");return;}const a=data||[];renderUpcomingExams(a);$("dateExam").innerHTML=a.map(x=>'<option value="'+x.id+'">'+safe(x.title)+'</option>').join("")||'<option value="">No exams</option>';$("studentExam").innerHTML=a.filter(x=>x.is_published).map(x=>'<option value="'+x.id+'">'+safe(x.title)+'</option>').join("")||'<option value="">No published exams</option>';$("adminExam").innerHTML=a.map(x=>'<option value="'+x.id+'">'+safe(x.title)+(x.is_published?" · Published":" · Draft")+'</option>').join("")||'<option value="">No exams</option>';await showResult();if(role==="admin")await renderRows();}
 function renderUpcomingExams(exams){
   const today=new Date();today.setHours(0,0,0,0);
