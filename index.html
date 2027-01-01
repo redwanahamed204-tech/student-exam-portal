@@ -145,7 +145,7 @@ button,input,select{touch-action:manipulation}
 .personal-empty strong{color:#edf4ff;font-size:15px}
 @media(max-width:560px){#performanceGraph.personal-graph-card{padding:15px}.personal-graph-head{gap:8px}.personal-trend{font-size:10px;padding:7px 9px}.personal-graph-stats{padding:12px 5px;gap:3px}.personal-graph-stats div{padding:0 7px}.personal-graph-stats span{font-size:10px}.personal-graph-foot{font-size:10px}}
 
-/* Optimized Live Deep Ocean Background */
+/* Lightweight Live Deep Ocean Background */
 body{
   position:relative;
   isolation:isolate;
@@ -154,49 +154,26 @@ body{
 body::before{
   content:"";
   position:fixed;
-  inset:-8%;
+  inset:-6%;
   z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(ellipse at 18% 24%,rgba(0,190,220,.20),transparent 34%),
-    radial-gradient(ellipse at 78% 18%,rgba(18,104,190,.22),transparent 36%),
-    radial-gradient(ellipse at 62% 78%,rgba(0,95,145,.22),transparent 38%),
-    radial-gradient(ellipse at 12% 82%,rgba(0,210,190,.10),transparent 32%),
+    radial-gradient(ellipse at 18% 24%,rgba(0,190,220,.19),transparent 34%),
+    radial-gradient(ellipse at 78% 18%,rgba(18,104,190,.21),transparent 36%),
+    radial-gradient(ellipse at 62% 78%,rgba(0,95,145,.20),transparent 38%),
+    radial-gradient(ellipse at 12% 82%,rgba(0,210,190,.09),transparent 32%),
     linear-gradient(135deg,#031321 0%,#06243a 48%,#041629 100%);
-  transform:translate3d(0,0,0) scale(1);
-  animation:oceanFloat 30s ease-in-out infinite alternate;
-  will-change:transform;
-}
-body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  opacity:.2;
-  background:
-    repeating-radial-gradient(ellipse at 52% 48%,transparent 0 48px,rgba(102,220,255,.045) 50px 52px,transparent 55px 100px);
   transform:translate3d(0,0,0);
-  animation:oceanCurrent 38s ease-in-out infinite alternate;
-  will-change:transform;
+  animation:oceanFloat 34s ease-in-out infinite alternate;
 }
 .wrap{position:relative;z-index:1}
 @keyframes oceanFloat{
-  from{transform:translate3d(-1.2%,-.7%,0) scale(1)}
-  to{transform:translate3d(1.2%,.7%,0) scale(1.035)}
-}
-@keyframes oceanCurrent{
-  from{transform:translate3d(-1%,0,0) rotate(-1deg)}
-  to{transform:translate3d(1%,0,0) rotate(1deg)}
+  from{transform:translate3d(-1%,-.6%,0)}
+  to{transform:translate3d(1%,.6%,0)}
 }
 @media(prefers-reduced-motion:reduce){
-  body::before,body::after{animation:none!important;will-change:auto}
+  body::before{animation:none!important}
 }
-/* Deep Ocean visibility and layering fix */
-body{background:#031321!important;isolation:isolate}
-body::before,body::after{z-index:0!important}
-.wrap{position:relative;z-index:1}
-
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><img class="logo" src="sep-logo.svg" alt="SEP — Student Exam Portal logo"><div><strong>STUDENT EXAM PORTAL</strong><br><small>ENGLISH BATCH</small></div></div><div class="menu-wrap"><button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">⋮</button><div id="quickMenu" class="quick-menu hidden"><button id="switchStudentView">Student View (Preview)</button><button id="switchAdminView">Admin Dashboard</button><button id="menuLogout">Log Out</button></div></div></header>
 <h1 id="dashboardTitle">Exam Results & Leaderboard</h1><p class="muted" id="dashboardSubtitle">View your personal results and the class leaderboard.</p><div id="status" class="status">Connecting…</div>
