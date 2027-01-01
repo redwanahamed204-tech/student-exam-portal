@@ -124,6 +124,26 @@ button,input,select{touch-action:manipulation}
   .metric{padding:11px}
 }
 
+
+/* Premium personal performance graph */
+#performanceGraph.personal-graph-card{padding:22px;background:radial-gradient(ellipse at 8% 0%,rgba(55,108,255,.19),transparent 48%),linear-gradient(145deg,#0c1730,#091225 72%);border:1px solid rgba(99,132,255,.38);border-radius:20px;overflow:hidden}
+.personal-graph-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.personal-graph-kicker{font-size:11px;letter-spacing:.14em;font-weight:800;color:#9eb8ee}
+.personal-graph-score{font-size:clamp(36px,6vw,54px);line-height:1.12;font-weight:850;letter-spacing:-.045em;color:#35d7f3;margin-top:7px}
+.personal-graph-score span{font-size:19px;font-weight:600;color:#dce7ff;letter-spacing:0}
+.personal-graph-caption{font-size:13px;color:#aebfdd;margin-top:5px}
+.personal-trend{padding:8px 12px;border:1px solid rgba(54,213,163,.35);border-radius:999px;background:rgba(12,113,83,.2);color:#65e4b8;font-size:12px;font-weight:750;white-space:nowrap}
+.personal-chart-wrap{margin:8px -4px 0;overflow:hidden}
+.personal-chart{width:100%;min-height:0}
+.personal-graph-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;padding:15px 12px;border:1px solid rgba(101,132,218,.2);border-radius:15px;background:rgba(31,49,91,.42)}
+.personal-graph-stats div{display:flex;flex-direction:column;gap:4px;padding:0 10px}
+.personal-graph-stats div+div{border-left:1px solid rgba(132,158,220,.3)}
+.personal-graph-stats span{font-size:11px;color:#a9bbda}
+.personal-graph-stats strong{font-size:clamp(18px,3vw,25px);color:#f3f7ff;font-variant-numeric:tabular-nums}
+.personal-graph-foot{font-size:11px;color:#8196ba;margin-top:12px}
+.personal-empty{display:flex;flex-direction:column;gap:6px;color:#aebfdd}
+.personal-empty strong{color:#edf4ff;font-size:15px}
+@media(max-width:560px){#performanceGraph.personal-graph-card{padding:15px}.personal-graph-head{gap:8px}.personal-trend{font-size:10px;padding:7px 9px}.personal-graph-stats{padding:12px 5px;gap:3px}.personal-graph-stats div{padding:0 7px}.personal-graph-stats span{font-size:10px}.personal-graph-foot{font-size:10px}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><img class="logo" src="sep-logo.svg" alt="SEP — Student Exam Portal logo"><div><strong>STUDENT EXAM PORTAL</strong><br><small>ENGLISH BATCH</small></div></div><div class="menu-wrap"><button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">⋮</button><div id="quickMenu" class="quick-menu hidden"><button id="switchStudentView">Student View (Preview)</button><button id="switchAdminView">Admin Dashboard</button><button id="menuLogout">Log Out</button></div></div></header>
 <h1 id="dashboardTitle">Exam Results & Leaderboard</h1><p class="muted" id="dashboardSubtitle">View your personal results and the class leaderboard.</p><div id="status" class="status">Connecting…</div>
@@ -291,20 +311,25 @@ $("downloadReportCard").onclick=()=>{
 };
 function renderPerformanceGraph(history){
   const target=$("performanceGraph");
-  if(!history.length){target.textContent="Your graph will appear when published exam marks are available.";return;}
-  const W=700,H=240,L=42,R=16,T=18,B=48,plotW=W-L-R,plotH=H-T-B;
+  if(!history.length){target.innerHTML='<div class="personal-empty"><strong>তোমার গ্রাফ এখনো তৈরি হয়নি</strong><span>Admin ফলাফল প্রকাশ করলে এখানে তোমার পরীক্ষার অগ্রগতি দেখা যাবে।</span></div>';return;}
+  const W=760,H=310,L=54,R=24,T=24,B=66,plotW=W-L-R,plotH=H-T-B;
+  const values=history.map(x=>Math.max(0,Math.min(100,Number(x.percentage)||0)));
   const points=history.map((x,i)=>{
     const px=L+(history.length===1?plotW/2:i*plotW/(history.length-1));
-    const py=T+(100-Math.max(0,Math.min(100,x.percentage)))*plotH/100;
-    return {x:px,y:py,label:x.title,percentage:x.percentage};
+    const py=T+(100-values[i])*plotH/100;
+    return {x:px,y:py,label:x.title,percentage:values[i]};
   });
   const poly=points.map(p=>p.x+","+p.y).join(" ");
-  const dots=points.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#78adff"><title>'+safe(p.label)+': '+p.percentage.toFixed(2)+'%</title></circle>').join("");
-  const labels=points.map((p,i)=>'<text class="graph-label" x="'+p.x+'" y="'+(H-20)+'" text-anchor="middle">'+safe(String(i+1))+'</text>').join("");
-  const grid=[0,25,50,75,100].map(v=>{const y=T+(100-v)*plotH/100;return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#2b405e" stroke-width="1"/><text class="graph-label" x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+v+'</text>';}).join("");
-  target.innerHTML='<svg class="graph-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Your exam percentage trend graph">'+grid+'<polyline points="'+poly+'" fill="none" stroke="#78adff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg><small>Exam sequence (left to right) · Percentage score</small>';
-}
-function renderOverallGraph(rankings,graphColours){
+  const area="M "+points[0].x+" "+(T+plotH)+" L "+points.map(p=>p.x+" "+p.y).join(" L ")+" L "+points[points.length-1].x+" "+(T+plotH)+" Z";
+  const grid=[0,20,40,60,80,100].map(v=>{const y=T+(100-v)*plotH/100;return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#344767" stroke-dasharray="5 7" opacity=".7"/><text x="'+(L-13)+'" y="'+(y+4)+'" text-anchor="end" fill="#9fb0ca" font-size="12">'+v+'</text>';}).join("");
+  const dots=points.map((p,i)=>'<g><circle cx="'+p.x+'" cy="'+p.y+'" r="10" fill="#36d9f5" opacity=".16"/><circle cx="'+p.x+'" cy="'+p.y+'" r="5.5" fill="#eafaff" stroke="#27c9f2" stroke-width="3"><title>'+safe(p.label)+': '+p.percentage.toFixed(2)+'%</title></circle><text x="'+p.x+'" y="'+(p.y-17)+'" text-anchor="middle" fill="#f3f7ff" font-size="13" font-weight="700">'+p.percentage.toFixed(0)+'%</text></g>').join("");
+  const labels=points.map(p=>'<text x="'+p.x+'" y="'+(H-28)+'" text-anchor="middle" fill="#b8c8e1" font-size="12">'+safe(p.label.length>13?p.label.slice(0,12)+"…":p.label)+'</text>').join("");
+  const latest=values[values.length-1],previous=values.length>1?values[values.length-2]:latest;
+  const trend=latest>previous+0.5?"Improving":latest<previous-0.5?"Needs focus":"Steady";
+  const average=values.reduce((a,b)=>a+b,0)/values.length,highest=Math.max(...values);
+  target.classList.add("personal-graph-card");
+  target.innerHTML='<div class="personal-graph-head"><div><div class="personal-graph-kicker">MY PERFORMANCE</div><div class="personal-graph-score">'+latest.toFixed(1)+'<span> / 100</span></div><div class="personal-graph-caption">সর্বশেষ পরীক্ষার ফলাফল</div></div><span class="personal-trend">'+trend+'</span></div><div class="personal-chart-wrap"><svg class="graph-svg personal-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="পরীক্ষাভিত্তিক ব্যক্তিগত নম্বরের গ্রাফ"><defs><linearGradient id="personalAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#168bff" stop-opacity=".48"/><stop offset="100%" stop-color="#168bff" stop-opacity=".025"/></linearGradient><linearGradient id="personalLine" x1="0" x2="1"><stop offset="0%" stop-color="#35d8f4"/><stop offset="100%" stop-color="#668cff"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#personalAreaFill)"/><polyline points="'+poly+'" fill="none" stroke="url(#personalLine)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg></div><div class="personal-graph-stats"><div><span>গড় নম্বর</span><strong>'+average.toFixed(1)+'%</strong></div><div><span>সর্বোচ্চ</span><strong>'+highest.toFixed(1)+'%</strong></div><div><span>মোট পরীক্ষা</span><strong>'+history.length+'</strong></div></div><div class="personal-graph-foot">প্রতিটি বিন্দুর ওপর মাউস রাখলে পরীক্ষার নাম ও নম্বর দেখা যাবে।</div>';
+}function renderOverallGraph(rankings,graphColours){
   const target=$("overallGraph");
   if(!rankings.length){target.textContent="Class graph will appear when published exam results are available.";return;}
   const colourMap=new Map((graphColours||[]).map(x=>[x.student_id,x.color]));
