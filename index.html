@@ -152,7 +152,7 @@ button,input,select{touch-action:manipulation}
 <section id="studentPanel" class="panel active card"><section class="card" style="margin:0 0 22px"><h2>My Student Profile</h2><p class="muted">View and update your display name. Your login email and password are not shown here.</p><div class="field"><label for="profileFullName">Full Name</label><input id="profileFullName" type="text" maxlength="80" placeholder="Your full name"></div><button id="saveStudentProfile" class="primary">Save Profile</button><p id="profileStatus" class="muted" aria-live="polite"></p></section>
 <section class="card" style="margin:0 0 22px"><h2>Notifications</h2><p class="muted">Important updates from your class admin.</p><div id="studentNotifications" class="notification-list"><div class="muted">Loading notifications…</div></div></section>
 <section class="card" style="margin:0 0 22px"><h2>Upcoming Exams</h2><p class="muted">Your next scheduled exams and countdown.</p><div id="upcomingExams" class="grid"><div class="muted">Loading upcoming exams…</div></div></section>
-<section class="result-section" id="personalPerformanceSection"><h2>Personal Performance</h2><p class="muted">এই অংশে শুধু তোমার নিজের পরীক্ষার ফলাফল ও অগ্রগতি দেখানো হবে।</p>
+<section class="result-section" id="personalPerformanceSection"><h2>Personal Performance</h2><p class="muted">This section shows only your personal exam results and progress.</p>
 <div class="grid" style="margin:14px 0">
 <div class="card"><small>My Overall Rank</small><h2 id="overallRank">—</h2></div>
 <div class="card"><small>My Average Percentage</small><h2 id="overallAverage">—</h2></div>
@@ -163,7 +163,7 @@ button,input,select{touch-action:manipulation}
 <h3>My Individual Exam Result</h3><div class="field"><label>Select Exam</label><select id="studentExam"></select></div><div id="myMarks" class="muted">Select an exam to view your results.</div>
 <section class="card" style="margin:22px 0"><h2>My Report Card</h2><p class="muted">Create a printable report of your published exam results and personal performance.</p><button class="primary" id="downloadReportCard">Download Report Card (PDF)</button><p class="muted" id="reportCardStatus" aria-live="polite"></p></section>
 </section>
-<section class="result-section" id="groupPerformanceSection"><h2>Group Performance</h2><p class="muted">এখানে পুরো ব্যাচের শিক্ষার্থীদের ফলাফল ও তুলনামূলক পারফরম্যান্স দেখা যাবে। প্রত্যেকের আলাদা রঙ Admin নির্ধারণ করেন।</p>
+<section class="result-section" id="groupPerformanceSection"><h2>Group Performance</h2><p class="muted">View results and compare the performance of everyone in your batch. Each student's graph colour is assigned by the admin.</p>
 <h3>Overall Group Graph</h3><div id="overallGraph" class="card muted">Class graph will appear when results are available.</div>
 <h3>Overall Class Ranking</h3><p class="muted">Ranked by the average percentage across all published exams with recorded marks.</p><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Student</th><th>Average</th><th>Exams</th></tr></thead><tbody id="overallBoard"></tbody></table></div>
 <h3>Selected Exam Group Leaderboard</h3><p class="muted">Choose an exam in Personal Performance to view the class ranking for that exam.</p><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Student</th><th>Total Score</th></tr></thead><tbody id="board"></tbody></table></div>
