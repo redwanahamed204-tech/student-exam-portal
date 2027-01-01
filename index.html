@@ -360,7 +360,18 @@ async function createReportCard(printWindow){
   *{box-sizing:border-box}body{font:14px/1.5 Arial,sans-serif;color:#172033;margin:36px}header{border-bottom:3px solid #315f9c;padding-bottom:14px;margin-bottom:22px}h1{margin:0;color:#214d83;font-size:25px}h2{font-size:17px;margin:24px 0 10px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.tile{border:1px solid #d5deea;border-radius:8px;padding:12px}.tile b{display:block;font-size:20px;color:#214d83}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #ccd5e2;padding:9px;text-align:left}th{background:#edf3fa}footer{margin-top:32px;color:#667085;font-size:11px}@media print{body{margin:18mm}}
   .subject-performance-row{padding:12px 0;border-bottom:1px solid rgba(105,135,180,.18)}.subject-performance-row:last-child{border-bottom:0}.subject-performance-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}.subject-performance-head strong{font-size:13px;color:#edf4ff}.subject-performance-head span{font-weight:750;font-variant-numeric:tabular-nums;color:#7edcf4}.subject-performance-track{height:9px;border-radius:20px;background:#1b2c45;overflow:hidden}.subject-performance-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#20b8d8,#668cff)}.subject-performance-row small{display:block;margin-top:6px;color:#9fb0ca;font-size:11px}#studentAccountSearch{width:100%}
 
+/* Scroll performance: reduce work while the page is moving */
 /* Scroll performance: keep the ocean look, avoid continuous repaint and blur */
+body::before{content:none!important;display:none!important}
+body{background:radial-gradient(ellipse at 12% -8%,rgba(56,112,190,.20),transparent 36%),radial-gradient(ellipse at 100% 12%,rgba(89,66,180,.12),transparent 32%),#080e1b!important}
+.top,.admin-nav{position:static!important;top:auto!important}
+.top,.admin-nav,.quick-menu{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.admin-nav{background:#091322!important}
+.top{background:#111d31!important}
+.quick-menu{background:#111d31!important}
+.panel.active{animation:none!important}
+html{scroll-behavior:auto!important}
+
 body::before{animation:none!important;transform:none!important;will-change:auto!important}
 .top,.admin-nav,.quick-menu{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .admin-nav{background:rgba(9,19,34,.98)}
