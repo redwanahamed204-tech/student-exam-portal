@@ -403,8 +403,10 @@ async function loadStudentDashboard(){
   }
   const exams=examData||[], marks=markData||[], rankings=rankingData||[], graphColours=colourData||[];
   const examMap=new Map(exams.map(e=>[String(e.id),e]));
+  // Only include marks belonging to published exams in student-facing reports.
+  const publishedMarks=marks.filter(m=>examMap.has(String(m.exam_id)));
   const grouped=new Map();
-  for(const m of marks){
+  for(const m of publishedMarks){
     const key=String(m.exam_id);
     if(!examMap.has(key)||Number(m.max_score)<=0) continue;
     if(!grouped.has(key)) grouped.set(key,{score:0,max:0});
@@ -424,7 +426,7 @@ async function loadStudentDashboard(){
   $("overallBoard").innerHTML=rankings.length?rankings.map(x=>'<tr><td class="rank">#'+safe(x.rank)+'</td><td>'+safe(x.student_name)+(x.student_id===user.id?" (You)":"")+'</td><td>'+Number(x.overall_percentage).toFixed(2)+'%</td><td>'+safe(x.exams_count)+'</td></tr>').join(""):'<tr><td colspan="4">No published exam results yet.</td></tr>';
   $("historyRows").innerHTML=history.length?history.map(x=>'<tr><td>'+safe(x.title)+'</td><td>'+formatDate(x.exam_date)+'</td><td>'+Number(x.score).toFixed(2)+' / '+Number(x.max).toFixed(2)+'</td><td>'+x.percentage.toFixed(2)+'%</td></tr>').join(""):'<tr><td colspan="4">No past exam results available yet.</td></tr>';
   renderPerformanceGraph(history);
-  renderSubjectPerformance(marks);
+  renderSubjectPerformance(publishedMarks);
   renderOverallGraph(rankings,graphColours);
 }
 async function createReportCard(printWindow){
