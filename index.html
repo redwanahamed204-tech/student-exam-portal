@@ -226,6 +226,25 @@ body::before{
  .table-wrap table{min-width:560px}
  #overallGraph .overall-student-row{grid-template-columns:72px minmax(58px,1fr) 44px}
 }
+
+/* Full-width marks entry layout */
+#markRows{width:100%;min-width:0}
+.marks-entry-list{display:grid;grid-template-columns:1fr;gap:8px;width:100%;margin:12px 0}
+.marks-entry-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,28%);align-items:center;gap:18px;width:100%;min-height:64px;padding:9px 13px;border:1px solid rgba(64,94,132,.48);border-radius:12px;background:linear-gradient(100deg,rgba(22,42,69,.78),rgba(12,25,43,.9))}
+.marks-entry-name{display:flex;align-items:center;gap:12px;min-width:0}
+.marks-entry-name strong{font-size:14px;overflow-wrap:anywhere}
+.marks-entry-index{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:#203b60;color:#bcd8ff;font-size:11px;font-weight:800}
+.marks-entry-score{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:9px;color:#9fb5d2;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.06em}
+.marks-entry-score input.score-input{width:100%;max-width:none;min-width:0;min-height:42px;text-align:center;font-variant-numeric:tabular-nums;font-size:15px;font-weight:700}
+@media(max-width:650px){
+ .marks-entry-list{gap:7px}
+ .marks-entry-row{grid-template-columns:minmax(0,1fr) minmax(125px,38%);gap:8px;padding:9px;min-height:58px}
+ .marks-entry-name{gap:8px}
+ .marks-entry-name strong{font-size:12px}
+ .marks-entry-index{width:26px;height:26px}
+ .marks-entry-score{grid-template-columns:1fr;gap:3px;font-size:9px}
+ .marks-entry-score input.score-input{min-height:40px;padding:7px}
+}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><img class="logo" src="sep-logo.svg" alt="SEP — Student Exam Portal logo"><div><strong>STUDENT EXAM PORTAL</strong><br><small>ENGLISH BATCH</small></div></div><div class="menu-wrap"><button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">⋮</button><div id="quickMenu" class="quick-menu hidden"><button id="switchStudentView">Student View (Preview)</button><button id="switchAdminView">Admin Dashboard</button><button id="menuLogout">Log Out</button></div></div></header>
 <h1 id="dashboardTitle">Exam Results & Leaderboard</h1><p class="muted" id="dashboardSubtitle">View your personal results and the class leaderboard.</p><div id="status" class="status">Connecting…</div>
@@ -637,7 +656,7 @@ async function loadAdminAnalytics(){
 }
 $("refreshAnalytics").onclick=loadAdminAnalytics;
 async function loadStudents(){const {data,error}=await db.from("profiles").select("id,full_name").eq("role","student").order("full_name");if(error){msg(error.message,"bad");return;}students=data||[];await renderRows();}
-async function renderRows(){if(!students.length){$("markRows").textContent="No student accounts have been created yet.";return;}const id=$("adminExam").value,sub=$("subject").value.trim();let old=[];if(id&&sub){const {data}=await db.from("marks").select("student_id,score").eq("exam_id",id).eq("subject",sub);old=data||[];}const map=new Map(old.map(x=>[x.student_id,x.score]));$("markRows").innerHTML='<div class="table-wrap"><table><thead><tr><th>Student</th><th>Score</th></tr></thead><tbody>'+students.map(s=>'<tr><td>'+safe(s.full_name)+'</td><td><input class="score-input" type="number" min="0" max="'+Number($("maxScore").value||100)+'" step=".01" data-student="'+s.id+'" value="'+(map.has(s.id)?safe(map.get(s.id)):"")+'"></td></tr>').join("")+'</tbody></table></div>';}
+async function renderRows(){if(!students.length){$("markRows").textContent="No student accounts have been created yet.";return;}const id=$("adminExam").value,sub=$("subject").value.trim();let old=[];if(id&&sub){const {data}=await db.from("marks").select("student_id,score").eq("exam_id",id).eq("subject",sub);old=data||[];}const map=new Map(old.map(x=>[x.student_id,x.score]));$("markRows").innerHTML='<div class="marks-entry-list" aria-label="Student marks entry">'+students.map((student,index)=>'<div class="marks-entry-row"><span class="marks-entry-name"><span class="marks-entry-index">'+(index+1)+'</span><strong>'+safe(student.full_name)+'</strong></span><label class="marks-entry-score"><span>Score</span><input class="score-input" type="number" min="0" max="'+Number($("maxScore").value||100)+'" step=".01" inputmode="decimal" aria-label="Score for '+safe(student.full_name)+'" data-student="'+student.id+'" value="'+(map.has(student.id)?safe(map.get(student.id)):"")+'" placeholder="—"></label></div>').join("")+'</div>';}
 $("adminExam").onchange=renderRows;$("subject").onchange=renderRows;$("maxScore").onchange=renderRows;
 $("addAdmin").onclick=async()=>{if(role!=="admin"){msg("Admin access required.","bad");return;}const email=$("newAdminEmail").value.trim();if(!email){msg("Enter the existing student account email.","bad");return;}if(!confirm("Grant admin access to "+email+"? This gives the account permission to manage exams and marks."))return;const {data,error}=await db.rpc("promote_user_to_admin",{target_email:email});if(error){msg("Could not add admin: "+error.message,"bad");return;}await recordAdminActivity("Granted admin access",{target_email:email});msg("Admin access granted to "+email+". They must log out and log in again.","good");$("newAdminEmail").value="";};
 $("updateExamDate").onclick=async()=>{
