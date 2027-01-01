@@ -243,19 +243,19 @@ async function enter(u){
   user=u;
   msg("Restoring your dashboard…");
   const {data:p,error}=await db.from("profiles").select("full_name,role").eq("id",u.id).single();
-  if(error||!p){user=null;$("#app").classList.add("hidden");$("#auth").classList.remove("hidden");msg("Could not load your profile: "+(error?.message||"Profile not found")+". Please log in again.","bad");return;}
+  if(error||!p){user=null;$("app").classList.add("hidden");$("auth").classList.remove("hidden");msg("Could not load your profile: "+(error?.message||"Profile not found")+". Please log in again.","bad");return;}
   role=p.role;
   currentProfileName=p.full_name||"";
-  if(role==="student"&&$("#profileFullName"))$("#profileFullName").value=currentProfileName;
+  if(role==="student"&&$("profileFullName"))$("profileFullName").value=currentProfileName;
   const isAdmin=role==="admin";
-  $("#studentPanel").classList.toggle("active",!isAdmin);
-  $("#adminPanel").classList.toggle("active",isAdmin);
-  $("#dashboardRole").textContent=isAdmin?"Admin Dashboard":"Student Dashboard";
-  $("#dashboardHint").textContent=isAdmin?"Manage your class and exams":"Your personal exam space";
-  $("#dashboardTitle").textContent=isAdmin?"Portal Management":"Exam Results & Leaderboard";
-  $("#dashboardSubtitle").textContent=isAdmin?"Manage students, exams, results, and portal access.":"View your personal results, upcoming exams, and class performance.";
-  $("#auth").classList.add("hidden");
-  $("#app").classList.remove("hidden");
+  $("studentPanel").classList.toggle("active",!isAdmin);
+  $("adminPanel").classList.toggle("active",isAdmin);
+  $("dashboardRole").textContent=isAdmin?"Admin Dashboard":"Student Dashboard";
+  $("dashboardHint").textContent=isAdmin?"Manage your class and exams":"Your personal exam space";
+  $("dashboardTitle").textContent=isAdmin?"Portal Management":"Exam Results & Leaderboard";
+  $("dashboardSubtitle").textContent=isAdmin?"Manage students, exams, results, and portal access.":"View your personal results, upcoming exams, and class performance.";
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
   msg("Welcome, "+p.full_name+". Connection successful.","good");
   try{
     await loadExams();
